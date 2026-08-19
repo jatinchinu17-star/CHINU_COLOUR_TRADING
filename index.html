@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>COLORX — Color Game</title>
+  <meta name="description" content="COLORX professional color-game interface with virtual credits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark"><i></i><i></i><i></i></span><span>COLOR<span>X</span></span></div>
+      <div class="mode-pill">PRACTICE MODE · VIRTUAL CREDITS</div>
+      <nav>
+        <a class="active" href="#"><span>⌂</span> Dashboard</a>
+        <a href="#history"><span>◷</span> Game History</a>
+        <a href="#wallet"><span>◈</span> Wallet</a>
+        <a href="#rewards"><span>✦</span> Rewards</a>
+        <a href="#support"><span>?</span> Support</a>
+      </nav>
+      <div class="side-card">
+        <div class="side-card-icon">✦</div>
+        <strong>Daily Reward</strong>
+        <p>Practice credits refresh every day.</p>
+        <button id="claimBtn" class="small-btn">Claim +500</button>
+      </div>
+      <div class="side-bottom">
+        <span>v1.0.0</span><span>•</span><span>Secure UI</span>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="hamburger" id="menuBtn">☰</button>
+        <div class="top-title"><span class="eyebrow">LIVE ROOM</span><strong>Color Arena</strong></div>
+        <div class="top-actions">
+          <button class="deposit-btn" id="depositBtn">＋ Deposit</button><div class="balance"><span>Virtual Balance</span><b id="balance">25,000</b><em>VC</em></div>
+          <button class="icon-btn">⌕</button>
+          <button class="avatar">RV</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="announcement"><span>●</span> Live room is open <b>·</b> Results update automatically each round.</div>
+
+        <section class="hero-grid">
+          <div class="hero">
+            <div class="hero-top">
+              <div>
+                <span class="eyebrow">CURRENT ROUND</span>
+                <h1 id="round">#CX-000184</h1>
+              </div>
+              <div class="status"><span></span> LIVE</div>
+            </div>
+            <div class="timer-wrap">
+              <div class="ring"><div><span id="timer">30</span><small>SECONDS</small></div></div>
+              <div class="hero-copy">
+                <h2>Choose a color</h2>
+                <p>Place virtual credits before the round closes.</p>
+                <div class="chips"><span>Red</span><span>Green</span><span>Violet</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-card">
+            <div class="stat-head"><span>ROUND STATUS</span><span class="live-dot"></span></div>
+            <div class="stat-row"><span>Last result</span><b id="lastResult"><i class="dot green"></i> Green <em>7</em></b></div>
+            <div class="stat-row"><span>Players online</span><b>1,842</b></div>
+            <div class="stat-row"><span>Round length</span><b>30 sec</b></div>
+            <div class="stat-row"><span>Your plays</span><b id="plays">0</b></div>
+          </div>
+        </section>
+
+        <section class="game-card">
+          <div class="section-head">
+            <div><span class="eyebrow">PREDICTION</span><h2>Select your color</h2></div>
+            <span class="hint">Virtual credits only</span>
+          </div>
+          <div class="color-grid">
+            <button class="color-card red" data-color="Red">
+              <span class="orb"></span><strong>RED</strong><small>1 : 2</small><em>Select Red</em>
+            </button>
+            <button class="color-card green" data-color="Green">
+              <span class="orb"></span><strong>GREEN</strong><small>1 : 2</small><em>Select Green</em>
+            </button>
+            <button class="color-card violet" data-color="Violet">
+              <span class="orb"></span><strong>VIOLET</strong><small>1 : 4.5</small><em>Select Violet</em>
+            </button>
+          </div>
+
+          <div class="amount-row">
+            <label>Virtual amount</label>
+            <div class="amount-box"><span>VC</span><input id="amount" type="number" min="10" step="10" value="100"></div>
+            <div class="presets">
+              <button data-add="10">+10</button><button data-add="50">+50</button><button data-add="100">+100</button>
+              <button data-add="500">+500</button><button data-add="1000">+1K</button><button id="maxBtn">MAX</button>
+            </div>
+          </div>
+          <div class="selected-line"><span>Selected: <b id="selected">None</b></span><button id="playBtn" disabled>PLACE PRACTICE PLAY <span>→</span></button></div>
+          <div class="notice">This interface uses virtual credits only. No deposits, withdrawals, or real-money payouts are enabled.</div>
+        </section>
+
+        <section class="lower-grid">
+          <div class="panel" id="history">
+            <div class="section-head compact"><div><span class="eyebrow">ROUND HISTORY</span><h2>Recent results</h2></div><button class="ghost">View all</button></div>
+            <div class="results" id="results"></div>
+            <div class="table">
+              <div class="tr th"><span>Round</span><span>Color</span><span>Number</span><span>Time</span></div>
+              <div id="historyRows"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="wallet">
+            <div class="section-head compact"><div><span class="eyebrow">VIRTUAL WALLET</span><h2>Activity</h2></div></div>
+            <div class="wallet-total"><span>Available credits</span><strong><b id="walletBalance">25,000</b> <small>VC</small></strong></div>
+            <div class="activity" id="activity">
+              <div><span class="activity-icon green-bg">+</span><div><b>Practice credits</b><small>Welcome balance</small></div><strong>+25,000</strong></div>
+              <div><span class="activity-icon purple-bg">✦</span><div><b>Daily reward</b><small>Today</small></div><strong>+500</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="features" id="rewards">
+          <div><span>◈</span><b>Fast interface</b><small>Optimized for desktop & mobile</small></div>
+          <div><span>◉</span><b>Live rounds</b><small>Automatic round transitions</small></div>
+          <div><span>✓</span><b>Transparent UI</b><small>Clear virtual-credit status</small></div>
+          <div><span>⌁</span><b>24/7 support</b><small>Help center ready</small></div>
+        </section>
+      </section>
+
+      <footer id="support">© 2026 COLORX · Practice interface · Virtual credits only</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="depositModal">
+    <div class="deposit-modal">
+      <button class="modal-close" id="closeDeposit">×</button>
+      <div class="modal-icon">＋</div>
+      <span class="eyebrow">SIMULATED PAYMENT</span>
+      <h2>Add virtual credits</h2>
+      <p class="modal-sub">A realistic payment-style flow for the practice interface. No real payment is processed.</p>
+
+      <div class="amount-choices">
+        <button data-deposit="100">₹100</button>
+        <button data-deposit="500">₹500</button>
+        <button data-deposit="1000">₹1,000</button>
+        <button data-deposit="5000">₹5,000</button>
+      </div>
+
+      <label class="custom-label">Custom amount
+        <div class="modal-input"><span>₹</span><input id="depositAmount" type="number" min="10" step="10" value="500"></div>
+      </label>
+
+      <div class="payment-methods">
+        <button class="pay-method active"><b>UPI</b><small>Simulated</small></button>
+        <button class="pay-method"><b>Card</b><small>Simulated</small></button>
+        <button class="pay-method"><b>Net Banking</b><small>Simulated</small></button>
+      </div>
+
+      <button class="simulate-btn" id="simulateDeposit">Simulate payment <span>→</span></button>
+      <div class="modal-note">Demo reference only · No bank, UPI or card details are collected.</div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
